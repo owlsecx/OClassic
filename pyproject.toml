@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oclassic"
+version = "1.0"
+description = "Classical cipher suite — 22 ciphers (Caesar, Vigenere, Playfair, Affine, Rail Fence, Bacon, XOR…) plus brute force, frequency analysis and auto-detect"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ["cipher", "cryptography", "caesar", "vigenere", "playfair", "classical", "ctf", "owlsec"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security :: Cryptography",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+oclassic = "oclassic.__main__:main"
+
+[tool.setuptools]
+packages = ["oclassic"]

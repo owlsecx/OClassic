@@ -1,0 +1,14 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OClassic
+GenericName=Classical Cipher Tool
+Comment=OClassic - Classical ciphers: 22 classical ciphers (Caesar, Vigenère, Playfair, Affine, Rail Fence, Bacon, ROT47, A1Z26, XOR) + auto-detect
+Exec=x-terminal-emulator -e bash -c "/usr/bin/OClassic; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OCipher;
+Keywords=oclassic;cipher;caesar;vigenere;playfair;affine;bacon;xor;cryptography;crypto;owlsec;
+StartupNotify=true

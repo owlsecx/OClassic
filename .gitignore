@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# OClassic output
+*.log
+oclassic_session*.json
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
