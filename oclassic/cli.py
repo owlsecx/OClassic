@@ -31,8 +31,23 @@ def _cli():
     parser.add_argument("--key",     help="Cipher key")
     parser.add_argument("--shift",   type=int, default=3, help="Shift for Caesar (default 3)")
     parser.add_argument("--rails",   type=int, default=3, help="Rails for Rail Fence (default 3)")
+    parser.add_argument("--crack",   metavar="TEXT", help="Auto-detect & break a classical cipher (scriptable)")
+    parser.add_argument("--json",    action="store_true", help="With --crack: JSON output")
     parser.add_argument("--version", action="version", version=f"{TOOL_NAME} {VERSION}")
     args = parser.parse_args()
+
+    if args.crack is not None:
+        hits = auto_detect(args.crack)
+        if args.json:
+            import json
+            print(json.dumps({"input": args.crack, "candidates": [
+                {"cipher": c, "confidence": conf, "result": hint} for c, conf, hint in hits]},
+                ensure_ascii=False, indent=2))
+        else:
+            print(color(f"  {TOOL_NAME} — auto-crack ({len(hits)} candidate(s))", C.CYAN + C.BOLD))
+            for c, conf, hint in hits:
+                print(f"  [{conf:>6}] {color(c, C.GREEN)}: {hint}")
+        sys.exit(0 if hits else 1)
 
     if args.cipher and args.text:
         text   = args.text

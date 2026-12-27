@@ -33,7 +33,7 @@ def strip_color(text: str) -> str:
     return re.sub(r"\033\[[0-9;]*m", "", text)
 
 
-VERSION   = "1.0"
+VERSION   = "2.0.0"
 
 
 TOOL_NAME = "OClassic"

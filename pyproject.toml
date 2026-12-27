@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oclassic"
-version = "1.0"
+version = "2.0.0"
 description = "Classical cipher suite — 22 ciphers (Caesar, Vigenere, Playfair, Affine, Rail Fence, Bacon, XOR…) plus brute force, frequency analysis and auto-detect"
 readme = "README.md"
 requires-python = ">=3.8"
